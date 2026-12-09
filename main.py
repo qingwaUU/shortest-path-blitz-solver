@@ -14,7 +14,10 @@ INF = 1 << 62
 
 
 def main():
-    in_dir = "/input"
+    # The harness names the mounts in the environment (MAKEFUN_INPUT_DIR /
+    # MAKEFUN_OUTPUT_DIR); under the docker driver those are /input and
+    # /output, under the local process driver they are host directories.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     in_name = None
     for fname in os.listdir(in_dir):
         if fname.endswith(".in"):
@@ -94,7 +97,7 @@ def main():
                         dist[v] = nd
                         push(heap, (nd, v))
 
-    out_dir = "/output"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, case_id + ".out"), "wb") as fh:
         fh.write(("\n".join(ans) + "\n").encode())
